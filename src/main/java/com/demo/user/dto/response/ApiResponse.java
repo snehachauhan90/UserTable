@@ -1,17 +1,42 @@
 package com.demo.user.dto.response;
 
-import lombok.AllArgsConstructor;
-import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
 @Data
 @NoArgsConstructor
-@AllArgsConstructor
-@Builder
 public class ApiResponse<T> {
-    private String status;   // SUCCESS / FAILURE
-    private String code;     // HTTP status code (200, 400, 500...)
-    private T data;          // Any response body (User, Otp, etc.)
-    private String message;  // Custom message
+    private String status;
+    private String code;
+    private Long userId;
+    private String message;
+    private T data;
+    private String token;
+
+    // ✅ common use-case constructor (without data & token)
+    public ApiResponse(String status, String code, Long userId, String message) {
+        this.status = status;
+        this.code = code;
+        this.userId = userId;
+        this.message = message;
+    }
+
+    // ✅ another constructor if token is also required
+    public ApiResponse(String status, String code, Long userId, String message, String token) {
+        this.status = status;
+        this.code = code;
+        this.userId = userId;
+        this.message = message;
+        this.token = token;
+    }
+
+    // ✅ full constructor if data is required
+    public ApiResponse(String status, String code, Long userId, String message, T data, String token) {
+        this.status = status;
+        this.code = code;
+        this.userId = userId;
+        this.message = message;
+        this.data = data;
+        this.token = token;
+    }
 }

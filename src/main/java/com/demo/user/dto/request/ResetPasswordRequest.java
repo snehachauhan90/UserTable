@@ -7,6 +7,9 @@ import lombok.Data;
 @Data
 public class ResetPasswordRequest {
 
+    @NotBlank(message = "UserId is required")
+    private String userId;
+
     @Email(message = "Invalid email format")
     @NotBlank(message = "Email is required")
     private String email;
